@@ -1,0 +1,9 @@
+# Normalize text files to LF in the repo; let Git pick the working-copy EOL.
+* text=auto eol=lf
+
+# Treat binary assets as binary (never EOL-converted or diffed).
+*.glb binary
+*.jpg binary
+*.jpeg binary
+*.png binary
+*.webp binary

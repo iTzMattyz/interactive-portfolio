@@ -1,0 +1,373 @@
+:root {
+  --ink: #0d2233;
+  --paper: #f5f1e6;
+  --accent: #e8b04b;
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  background: #87b6c9;
+}
+
+canvas {
+  display: block;
+  touch-action: none; /* let the joystick own touch gestures, no page scroll */
+}
+
+/* ---------- Loader ---------- */
+#loader {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 40%, #aee0ee 0%, #4a90a8 100%);
+  transition: opacity 0.8s ease;
+}
+#loader.hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+.loader-title {
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--paper);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.25);
+  text-align: center;
+}
+.loader-sub {
+  margin-top: 0.4rem;
+  text-align: center;
+  color: rgba(255, 255, 255, 0.85);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-size: 0.78rem;
+}
+
+/* ---------- HUD shared ---------- */
+#controls-hint,
+#hud-stats {
+  position: fixed;
+  z-index: 20;
+  color: var(--paper);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+  user-select: none;
+  pointer-events: none;
+}
+
+#controls-hint {
+  left: 22px;
+  bottom: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.85rem;
+  opacity: 0.9;
+}
+#controls-hint b {
+  color: var(--accent);
+}
+
+#hud-stats {
+  right: 22px;
+  top: 18px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+#score-counter,
+#discovery-counter {
+  font-size: 0.85rem;
+  letter-spacing: 0.04em;
+  background: rgba(13, 34, 51, 0.35);
+  padding: 8px 14px;
+  border-radius: 999px;
+  backdrop-filter: blur(6px);
+}
+#score-counter b,
+#discovery-counter b {
+  color: var(--accent);
+}
+#score-counter.bump {
+  animation: scoreBump 0.32s ease;
+}
+@keyframes scoreBump {
+  0% { transform: scale(1); }
+  40% { transform: scale(1.18); }
+  100% { transform: scale(1); }
+}
+
+/* ---------- Info panel ---------- */
+#info-panel {
+  position: fixed;
+  z-index: 20;
+  left: 50%;
+  bottom: 64px;
+  transform: translate(-50%, 24px);
+  width: min(620px, 88vw);
+  padding: 22px 28px 24px;
+  border-radius: 18px;
+  background: rgba(13, 34, 51, 0.72);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.4);
+  color: var(--paper);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.45s ease, transform 0.45s ease;
+}
+#info-panel.visible {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+.info-eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.7rem;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+.info-title {
+  margin: 0 0 10px;
+  font-size: clamp(1.4rem, 3.4vw, 2rem);
+  font-weight: 800;
+  line-height: 1.05;
+}
+.info-desc {
+  margin: 0;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: rgba(245, 241, 230, 0.92);
+}
+
+/* ---------- Landing / language picker ---------- */
+#landing {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(circle at 50% 32%, rgba(20, 60, 80, 0.35), rgba(8, 24, 34, 0.72));
+  backdrop-filter: blur(3px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+#landing.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+.landing-card {
+  text-align: center;
+  padding: 42px 48px 40px;
+  border-radius: 22px;
+  max-width: min(560px, 92vw);
+  background: rgba(13, 34, 51, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+}
+.landing-title {
+  font-size: clamp(2.2rem, 6vw, 3.4rem);
+  font-weight: 800;
+  letter-spacing: 0.03em;
+  color: var(--paper);
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.3);
+}
+.landing-tagline {
+  margin-top: 8px;
+  color: rgba(245, 241, 230, 0.82);
+  font-size: 0.98rem;
+}
+.landing-lang-label {
+  margin: 28px 0 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.72rem;
+  color: var(--accent);
+}
+.lang-options {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+.lang-btn {
+  font: inherit;
+  cursor: pointer;
+  padding: 10px 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--paper);
+  transition: background 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+.lang-btn:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+.lang-btn.active {
+  background: var(--accent);
+  color: var(--ink);
+  border-color: var(--accent);
+  font-weight: 700;
+}
+#start-btn,
+#completion-btn {
+  margin-top: 30px;
+  font: inherit;
+  font-weight: 800;
+  font-size: 1.05rem;
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  padding: 14px 44px;
+  border-radius: 999px;
+  border: none;
+  color: var(--ink);
+  background: linear-gradient(180deg, #ffd98a, #e8b04b);
+  box-shadow: 0 10px 30px rgba(232, 176, 75, 0.35);
+  transition: transform 0.15s ease, box-shadow 0.2s ease;
+}
+#start-btn:hover,
+#completion-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 38px rgba(232, 176, 75, 0.5);
+}
+
+/* ---------- Game-completed popup ---------- */
+#completion {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: radial-gradient(circle at 50% 38%, rgba(232, 176, 75, 0.22), rgba(8, 24, 34, 0.78));
+  backdrop-filter: blur(4px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+#completion.show {
+  opacity: 1;
+  pointer-events: auto;
+}
+.completion-card {
+  text-align: center;
+  padding: 40px 48px 38px;
+  border-radius: 24px;
+  max-width: min(560px, 92vw);
+  background: rgba(13, 34, 51, 0.66);
+  border: 1px solid rgba(232, 176, 75, 0.4);
+  backdrop-filter: blur(16px);
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.5);
+  transform: scale(0.9);
+  transition: transform 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.3);
+}
+#completion.show .completion-card {
+  transform: scale(1);
+}
+.completion-badge {
+  font-size: 3rem;
+  color: var(--accent);
+  text-shadow: 0 0 28px rgba(232, 176, 75, 0.8);
+}
+.completion-title {
+  margin-top: 6px;
+  font-size: clamp(2rem, 6vw, 3rem);
+  font-weight: 800;
+  color: var(--paper);
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+}
+.completion-msg {
+  margin: 14px auto 0;
+  max-width: 44ch;
+  line-height: 1.55;
+  color: rgba(245, 241, 230, 0.9);
+}
+.completion-score {
+  margin-top: 18px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+/* ---------- Touch joystick (mobile) ---------- */
+#joystick {
+  display: none;
+  position: fixed;
+  left: 26px;
+  bottom: 26px;
+  width: 124px;
+  height: 124px;
+  z-index: 25;
+  border-radius: 50%;
+  background: rgba(13, 34, 51, 0.28);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  backdrop-filter: blur(6px);
+  touch-action: none;
+}
+#joystick-knob {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(245, 241, 230, 0.88);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35);
+  pointer-events: none;
+}
+body.touch.playing #joystick {
+  display: block;
+}
+/* On touch devices, drop the keyboard-key hints. */
+body.touch .key-only {
+  display: none;
+}
+
+/* ---------- Landscape suggestion (portrait phones) ---------- */
+#rotate-hint {
+  display: none;
+  position: fixed;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 0.82rem;
+  color: var(--paper);
+  background: rgba(13, 34, 51, 0.5);
+  backdrop-filter: blur(6px);
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
+  pointer-events: none;
+}
+@media (orientation: portrait) {
+  body.touch.playing #rotate-hint {
+    display: block;
+  }
+}
+
+/* ---------- Hide gameplay HUD until the game starts ---------- */
+#controls-hint,
+#hud-stats {
+  transition: opacity 0.6s ease;
+}
+body:not(.playing) #controls-hint,
+body:not(.playing) #hud-stats {
+  opacity: 0 !important;
+  pointer-events: none;
+}

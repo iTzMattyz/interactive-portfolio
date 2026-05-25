@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ship Explorer — Interactive Portfolio</title>
+  </head>
+  <body>
+    <!-- Loading veil, removed once the first frame is ready -->
+    <div id="loader">
+      <div class="loader-inner">
+        <div class="loader-title">Ship Explorer</div>
+        <div class="loader-sub">Loading…</div>
+      </div>
+    </div>
+
+    <!-- Landing / language picker, shown over a live preview of the sea -->
+    <div id="landing">
+      <div class="landing-card">
+        <div class="landing-title">Ship Explorer</div>
+        <div class="landing-tagline" id="landing-tagline"></div>
+        <div class="landing-lang-label" id="landing-lang-label"></div>
+        <div class="lang-options">
+          <button class="lang-btn active" data-lang="en">English</button>
+          <button class="lang-btn" data-lang="it">Italiano</button>
+        </div>
+        <button id="start-btn"></button>
+      </div>
+    </div>
+
+    <!-- Controls hint, bottom-left (W/S, A/D lines hidden on touch devices) -->
+    <div id="controls-hint">
+      <span class="key-only"><b>W</b> / <b>S</b> <span data-i18n="throttle">throttle</span></span>
+      <span class="key-only"><b>A</b> / <b>D</b> <span data-i18n="steer">steer</span></span>
+      <span data-i18n="hint">Sail close to an island to discover it</span>
+    </div>
+
+    <!-- Touch joystick (shown only on touch devices while playing) -->
+    <div id="joystick"><div id="joystick-knob"></div></div>
+
+    <!-- Landscape suggestion, portrait touch devices only -->
+    <div id="rotate-hint" data-i18n="rotate"></div>
+
+    <!-- Stats, top-right -->
+    <div id="hud-stats">
+      <div id="score-counter">
+        <span id="score-label">Score</span>
+        <b><span id="score-value">0</span></b> / <span id="score-total">0</span>
+      </div>
+      <div id="discovery-counter">
+        <span id="discovered-label">Discovered</span>
+        <b><span id="discovered-count">0</span></b> / <span id="island-total">0</span>
+      </div>
+    </div>
+
+    <!-- Game-completed popup -->
+    <div id="completion">
+      <div class="completion-card">
+        <div class="completion-badge">★</div>
+        <div class="completion-title" id="completion-title">Game Completed!</div>
+        <p class="completion-msg" id="completion-msg"></p>
+        <div class="completion-score" id="completion-score"></div>
+        <button id="completion-btn"></button>
+      </div>
+    </div>
+
+    <!-- Proximity info panel, hidden until near an island -->
+    <div id="info-panel">
+      <div class="info-eyebrow" id="info-eyebrow"></div>
+      <h1 class="info-title" id="info-title"></h1>
+      <p class="info-desc" id="info-desc"></p>
+    </div>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
