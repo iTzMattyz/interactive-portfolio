@@ -19,7 +19,18 @@ export class InfoPanel {
     this.lang = 'en';
     this.currentId = null;
     this.currentEntry = null;
+    this.dismissedId = null; // island the player manually closed while still near it
     this.discovered = new Set();
+
+    document.getElementById('info-close').addEventListener('click', () => this.#close());
+  }
+
+  /** Manually dismiss the panel; stays closed until the player leaves and returns. */
+  #close() {
+    this.dismissedId = this.currentId;
+    this.currentId = null;
+    this.currentEntry = null;
+    this.panel.classList.remove('visible');
   }
 
   /** Switch language: update static chrome and re-render any open panel. */
@@ -46,9 +57,11 @@ export class InfoPanel {
     if (!entry) {
       this.currentId = null;
       this.currentEntry = null;
+      this.dismissedId = null; // sailed away — a return trip may re-open the panel
       this.panel.classList.remove('visible');
       return;
     }
+    if (entry.data.id === this.dismissedId) return; // closed by hand, still in range
     if (entry.data.id === this.currentId) return; // already showing it
 
     this.currentId = entry.data.id;

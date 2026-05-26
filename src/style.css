@@ -130,8 +130,46 @@ canvas {
 #info-panel.visible {
   opacity: 1;
   transform: translate(-50%, 0);
+  pointer-events: auto; /* re-enable clicks (e.g. the close button) when shown */
+}
+#info-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  font-size: 0; /* hide the glyph; the X is drawn with pseudo-elements below */
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: 50%;
+  transition: background 0.2s ease, transform 0.15s ease;
+}
+/* Two centered strokes — geometrically centered regardless of font metrics. */
+#info-close::before,
+#info-close::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 14px;
+  height: 2px;
+  border-radius: 1px;
+  background: var(--paper);
+}
+#info-close::before {
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+#info-close::after {
+  transform: translate(-50%, -50%) rotate(-45deg);
+}
+#info-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: scale(1.08);
 }
 .info-eyebrow {
+  padding-right: 34px; /* clear the close button */
   text-transform: uppercase;
   letter-spacing: 0.22em;
   font-size: 0.7rem;
@@ -301,6 +339,38 @@ canvas {
   font-weight: 700;
   letter-spacing: 0.04em;
   color: var(--accent);
+}
+
+/* Landscape phones: the popup must fit inside a short viewport, so tighten
+   the padding, type scale and gaps to stop it overflowing vertically. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .completion-card {
+    padding: 18px 36px 20px;
+    border-radius: 18px;
+    max-height: 92vh;
+    overflow-y: auto;
+  }
+  .completion-badge {
+    font-size: 1.8rem;
+  }
+  .completion-title {
+    margin-top: 2px;
+    font-size: clamp(1.4rem, 5vw, 2rem);
+  }
+  .completion-msg {
+    margin-top: 8px;
+    font-size: 0.9rem;
+    line-height: 1.4;
+  }
+  .completion-score {
+    margin-top: 10px;
+    font-size: 1rem;
+  }
+  #completion-btn {
+    margin-top: 16px;
+    padding: 10px 34px;
+    font-size: 1rem;
+  }
 }
 
 /* ---------- Touch joystick (mobile) ---------- */
