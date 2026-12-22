@@ -112,10 +112,11 @@ canvas {
 #info-panel {
   position: fixed;
   z-index: 20;
-  left: 50%;
-  bottom: 64px;
-  transform: translate(-50%, 24px);
-  width: min(620px, 88vw);
+  /* Off to the side, so it never covers the boat. */
+  right: 22px;
+  bottom: 22px;
+  transform: translateY(24px);
+  width: min(430px, calc(100vw - 44px));
   padding: 22px 28px 24px;
   border-radius: 18px;
   background: rgba(13, 34, 51, 0.72);
@@ -124,12 +125,14 @@ canvas {
   box-shadow: 0 18px 50px rgba(0, 0, 0, 0.4);
   color: var(--paper);
   opacity: 0;
+  visibility: hidden; /* keeps its links out of the tab order */
   pointer-events: none;
-  transition: opacity 0.45s ease, transform 0.45s ease;
+  transition: opacity 0.45s ease, transform 0.45s ease, visibility 0.45s;
 }
 #info-panel.visible {
   opacity: 1;
-  transform: translate(-50%, 0);
+  visibility: visible;
+  transform: none;
   pointer-events: auto; /* re-enable clicks (e.g. the close button) when shown */
 }
 #info-close {
@@ -189,6 +192,90 @@ canvas {
   color: rgba(245, 241, 230, 0.92);
 }
 
+#info-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+#info-links a {
+  padding: 9px 16px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+#info-links a:hover {
+  background: var(--accent);
+  color: var(--ink);
+}
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--paper);
+  outline-offset: 3px;
+}
+
+/* ---------- Compass ---------- */
+#compass {
+  position: fixed;
+  z-index: 20;
+  top: 16px;
+  left: 50%;
+  width: min(420px, 42vw);
+  transform: translateX(-50%);
+  padding: 8px 20px 6px;
+  border-radius: 18px;
+  background: rgba(13, 34, 51, 0.45);
+  color: var(--paper);
+  pointer-events: none;
+  transition: opacity 0.6s ease;
+}
+#compass-strip {
+  position: relative;
+  height: 24px;
+  /* A rule with a notch in the middle: dead ahead. */
+  background:
+    linear-gradient(var(--paper), var(--paper)) center / 2px 100% no-repeat,
+    linear-gradient(90deg, transparent, rgba(245, 241, 230, 0.6) 15% 85%, transparent) center / 100% 1px
+      no-repeat;
+}
+.compass-mark {
+  position: absolute;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px rgba(13, 34, 51, 0.55);
+  transform: translate(-50%, -50%) rotate(45deg);
+}
+.compass-mark.next {
+  width: 16px;
+  height: 16px;
+  box-shadow: 0 0 0 2px var(--paper);
+}
+.compass-mark.found {
+  width: 7px;
+  height: 7px;
+  opacity: 0.45;
+}
+#compass-distance {
+  margin-top: 4px;
+  text-align: center;
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 1px 6px rgba(0, 0, 0, 0.6);
+}
+@media (max-width: 600px) {
+  #compass {
+    left: 20px;
+    width: 46vw;
+    transform: none;
+  }
+}
+
 /* ---------- Landing / language picker ---------- */
 #landing {
   position: fixed;
@@ -200,11 +287,13 @@ canvas {
   background: radial-gradient(circle at 50% 32%, rgba(20, 60, 80, 0.35), rgba(8, 24, 34, 0.72));
   backdrop-filter: blur(3px);
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.6s ease;
+  transition: opacity 0.6s ease, visibility 0.6s;
 }
 #landing.show {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
 }
 .landing-card {
@@ -282,6 +371,24 @@ canvas {
   box-shadow: 0 14px 38px rgba(232, 176, 75, 0.5);
 }
 
+#landing-site {
+  display: block;
+  margin-top: 22px;
+  color: rgba(245, 241, 230, 0.85);
+  font-size: 0.9rem;
+}
+#completion-contact {
+  display: inline-block;
+  margin: 26px 10px 0;
+  padding: 14px 34px;
+  border-radius: 999px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-weight: 800;
+  font-size: 1.05rem;
+  text-decoration: none;
+}
+
 /* ---------- Game-completed popup ---------- */
 #completion {
   position: fixed;
@@ -293,11 +400,13 @@ canvas {
   background: radial-gradient(circle at 50% 38%, rgba(232, 176, 75, 0.22), rgba(8, 24, 34, 0.78));
   backdrop-filter: blur(4px);
   opacity: 0;
+  visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.5s ease;
+  transition: opacity 0.5s ease, visibility 0.5s;
 }
 #completion.show {
   opacity: 1;
+  visibility: visible;
   pointer-events: auto;
 }
 .completion-card {
@@ -403,6 +512,37 @@ canvas {
 body.touch.playing #joystick {
   display: block;
 }
+/* The panel makes room for the joystick, so its links stay reachable. */
+body.touch #info-panel {
+  bottom: 166px;
+  padding: 16px 18px 18px;
+}
+body.touch .info-title {
+  font-size: 1.3rem;
+}
+body.touch .info-desc {
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+body.touch #controls-hint {
+  left: 170px;
+  right: 22px;
+}
+@media (orientation: landscape) {
+  body.touch #info-panel {
+    bottom: 16px;
+    width: min(440px, calc(100vw - 190px));
+    max-height: calc(100vh - 110px);
+    overflow-y: auto;
+  }
+  body.touch #info-links {
+    margin-top: 12px;
+  }
+  body.touch #controls-hint {
+    right: auto;
+    width: 200px;
+  }
+}
 /* On touch devices, drop the keyboard-key hints. */
 body.touch .key-only {
   display: none;
@@ -412,7 +552,9 @@ body.touch .key-only {
 #rotate-hint {
   display: none;
   position: fixed;
-  top: 64px;
+  top: 106px; /* below the compass and the stats */
+  width: max-content;
+  max-width: calc(100vw - 40px);
   left: 50%;
   transform: translateX(-50%);
   z-index: 25;
@@ -436,6 +578,7 @@ body.touch .key-only {
 #hud-stats {
   transition: opacity 0.6s ease;
 }
+body:not(.playing) #compass,
 body:not(.playing) #controls-hint,
 body:not(.playing) #hud-stats {
   opacity: 0 !important;

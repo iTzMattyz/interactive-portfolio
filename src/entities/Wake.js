@@ -1,4 +1,5 @@
 import * as THREE from 'three';
+import { rideSwell } from '../core/waves.js';
 
 /** A soft, speckled radial foam splotch drawn to a canvas texture. */
 function makeFoamTexture() {
@@ -35,16 +36,18 @@ function makeFoamTexture() {
 export class Wake {
   constructor(scene, count = 90) {
     const tex = makeFoamTexture();
-    const geo = new THREE.PlaneGeometry(1, 1);
+    const geo = new THREE.PlaneGeometry(1, 1, 6, 6); // subdivided to bend over waves
     this.pool = [];
     for (let i = 0; i < count; i++) {
-      const mat = new THREE.MeshBasicMaterial({
-        map: tex,
-        transparent: true,
-        opacity: 0,
-        depthWrite: false,
-        side: THREE.DoubleSide,
-      });
+      const mat = rideSwell(
+        new THREE.MeshBasicMaterial({
+          map: tex,
+          transparent: true,
+          opacity: 0,
+          depthWrite: false,
+          side: THREE.DoubleSide,
+        }),
+      );
       const mesh = new THREE.Mesh(geo, mat);
       mesh.rotation.x = -Math.PI / 2;
       mesh.visible = false;

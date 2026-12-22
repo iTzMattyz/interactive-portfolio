@@ -17,7 +17,6 @@ export class Destructibles {
     this.debris = [];
     this.debrisGeo = new THREE.BoxGeometry(0.4, 0.4, 0.4); // shared, never disposed
     this.#scatter(scene, islands, count);
-    this.count = this.objects.length;
   }
 
   #scatter(scene, islands, count) {
@@ -139,7 +138,7 @@ export class Destructibles {
     for (const obj of this.objects) {
       if (!obj.alive) continue;
       const p = obj.group.position;
-      p.y = waveHeight(p.x, p.z, t) + (obj.type === 'buoy' ? 0 : 0.1);
+      p.y = waveHeight(p.x, p.z) + (obj.type === 'buoy' ? 0 : 0.1);
       obj.group.rotation.z = Math.sin(t * 1.3 + obj.phase) * 0.12;
       obj.group.rotation.x = Math.cos(t * 1.1 + obj.phase) * 0.1;
 

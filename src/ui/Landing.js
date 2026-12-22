@@ -10,6 +10,7 @@ export function setupLanding(onStart) {
   const tagline = document.getElementById('landing-tagline');
   const langLabel = document.getElementById('landing-lang-label');
   const startBtn = document.getElementById('start-btn');
+  const siteLink = document.getElementById('landing-site');
   const buttons = [...landing.querySelectorAll('.lang-btn')];
 
   let lang = 'en';
@@ -19,6 +20,7 @@ export function setupLanding(onStart) {
     tagline.textContent = t.tagline;
     langLabel.textContent = t.chooseLang;
     startBtn.textContent = t.start;
+    siteLink.textContent = t.classicSite;
     buttons.forEach((b) => b.classList.toggle('active', b.dataset.lang === lang));
   };
 

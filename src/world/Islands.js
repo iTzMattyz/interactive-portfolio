@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { loadModel, fitToHeight } from '../core/loadModel.js';
+import { rideSwell } from '../core/waves.js';
 
 // Shared materials (created once, reused across islands).
 const SAND = new THREE.MeshStandardMaterial({ color: 0xd9c08a, roughness: 1 });
@@ -73,15 +74,17 @@ export class Islands {
     group.add(light);
 
     const ring = new THREE.Mesh(
-      new THREE.RingGeometry(22, 26, 48),
-      new THREE.MeshBasicMaterial({
-        color: accent,
-        transparent: true,
-        opacity: 0.28,
-        blending: THREE.AdditiveBlending,
-        depthWrite: false,
-        side: THREE.DoubleSide,
-      }),
+      new THREE.RingGeometry(22, 26, 72, 3),
+      rideSwell(
+        new THREE.MeshBasicMaterial({
+          color: accent,
+          transparent: true,
+          opacity: 0.28,
+          blending: THREE.AdditiveBlending,
+          depthWrite: false,
+          side: THREE.DoubleSide,
+        }),
+      ),
     );
     ring.rotation.x = -Math.PI / 2;
     ring.position.y = 0.4;

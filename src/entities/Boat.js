@@ -16,7 +16,7 @@ export class Boat {
 
     // Physics state
     this.speed = 0; // signed units/sec along heading
-    this.yaw = 0; // heading, radians
+    this.yaw = THREE.MathUtils.degToRad(170); // heading: the lighthouse, with the sun behind it
 
     // Tunables
     this.accel = 14;
@@ -193,15 +193,21 @@ export class Boat {
     const forward = new THREE.Vector3(Math.sin(this.yaw), 0, Math.cos(this.yaw));
     this.group.position.addScaledVector(forward, this.speed * dt);
 
-    // Bob on the swell, with pitch/roll sampled from neighbouring crests
+    // Float on the swell: measure the water under the bow, stern and both sides
     const { x, z } = this.group.position;
-    const h = waveHeight(x, z, t);
-    const hZ = waveHeight(x, z + 1, t);
-    const hX = waveHeight(x + 1, z, t);
-    this.group.position.y = h + 0.25;
-    const pitch = Math.atan2(hZ - h, 1) * 0.6;
-    const roll = Math.atan2(hX - h, 1) * 0.6;
-    this.group.rotation.set(pitch, this.yaw, -roll);
+    const heightAt = (ahead, side) =>
+      waveHeight(
+        x + forward.x * ahead + forward.z * side,
+        z + forward.z * ahead - forward.x * side,
+      );
+    const bow = heightAt(3, 0);
+    const stern = heightAt(-3, 0);
+    const left = heightAt(0, 1.2);
+    const right = heightAt(0, -1.2);
+    this.group.position.y = (bow + stern + left + right) / 4 + 0.25;
+    const pitch = Math.atan2(bow - stern, 6);
+    const roll = Math.atan2(left - right, 2.4);
+    this.group.rotation.set(-pitch, this.yaw, roll, 'YXZ');
 
     // Flag flutter
     this.flag.rotation.y = Math.sin(t * 6) * 0.25;

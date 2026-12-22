@@ -25,6 +25,7 @@
           <button class="lang-btn" data-lang="it">Italiano</button>
         </div>
         <button id="start-btn"></button>
+        <a id="landing-site" href="https://mjp-three.vercel.app/"></a>
       </div>
     </div>
 
@@ -41,11 +42,17 @@
     <!-- Landscape suggestion, portrait touch devices only -->
     <div id="rotate-hint" data-i18n="rotate"></div>
 
+    <!-- Compass, top-centre: one marker per island -->
+    <div id="compass" aria-hidden="true">
+      <div id="compass-strip"></div>
+      <div id="compass-distance"></div>
+    </div>
+
     <!-- Stats, top-right -->
     <div id="hud-stats">
       <div id="score-counter">
         <span id="score-label">Score</span>
-        <b><span id="score-value">0</span></b> / <span id="score-total">0</span>
+        <b id="score-value">0</b>
       </div>
       <div id="discovery-counter">
         <span id="discovered-label">Discovered</span>
@@ -60,6 +67,13 @@
         <div class="completion-title" id="completion-title">Game Completed!</div>
         <p class="completion-msg" id="completion-msg"></p>
         <div class="completion-score" id="completion-score"></div>
+        <a
+          id="completion-contact"
+          href="https://mjp-three.vercel.app/#contact"
+          target="_blank"
+          rel="noopener"
+          data-i18n="contact"
+        ></a>
         <button id="completion-btn"></button>
       </div>
     </div>
@@ -70,6 +84,7 @@
       <div class="info-eyebrow" id="info-eyebrow"></div>
       <h1 class="info-title" id="info-title"></h1>
       <p class="info-desc" id="info-desc"></p>
+      <div id="info-links"></div>
     </div>
 
     <script type="module" src="/src/main.js"></script>

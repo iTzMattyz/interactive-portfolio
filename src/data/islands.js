@@ -14,6 +14,7 @@
  *    biome       'tropical' (palms) | 'rocky' (boulders) | 'pine' (fir trees)
  *    accent      hex color used for the beacon + monument highlights
  *    position    { x, z } world coordinates of the island center
+ *    links       buttons under the text: { href, en: 'label', it: 'label' }
  *
  *  Localized text lives under `content.en` and `content.it`, each with:
  *    eyebrow | title | description
@@ -28,6 +29,9 @@ export const ISLANDS = [
     biome: 'rocky',
     accent: 0xffcf6b,
     position: { x: 0, z: -120 },
+    links: [
+      { href: 'https://www.sarrocchi.edu.it/wp/indirizzo-di-studio/64/', en: 'The school', it: 'La scuola' },
+    ],
     content: {
       en: {
         eyebrow: 'Where it began',
@@ -49,6 +53,9 @@ export const ISLANDS = [
     biome: 'pine',
     accent: 0x8fd0ff,
     position: { x: 150, z: -40 },
+    links: [
+      { href: 'https://ing-informatica-informazione.unisi.it/it', en: 'The degree course', it: 'Il corso di laurea' },
+    ],
     content: {
       en: {
         eyebrow: 'Learning',
@@ -70,6 +77,10 @@ export const ISLANDS = [
     biome: 'tropical',
     accent: 0x6be3b0,
     position: { x: 70, z: 130 },
+    links: [
+      { href: 'https://github.com/iTzMattyz/SegmentAnythingForGroundRecognition', en: 'My thesis code', it: 'Il codice della tesi' },
+      { href: 'https://github.com/iTzMattyz/ExplainMyModel', en: 'ExplainMyModel on GitHub', it: 'ExplainMyModel su GitHub' },
+    ],
     content: {
       en: {
         eyebrow: 'What I build',
@@ -91,6 +102,10 @@ export const ISLANDS = [
     biome: 'tropical',
     accent: 0x9b6bff,
     position: { x: -140, z: 60 },
+    links: [
+      { href: 'https://ai-snake-game-ivory.vercel.app/', en: 'Watch my snake AI play', it: 'Guarda giocare la mia AI' },
+      { href: 'https://github.com/iTzMattyz', en: 'GitHub profile', it: 'Profilo GitHub' },
+    ],
     content: {
       en: {
         eyebrow: 'Off the clock',
@@ -113,6 +128,11 @@ export const ISLANDS = [
     biome: 'pine',
     accent: 0xe8b04b,
     position: { x: -110, z: -110 },
+    links: [
+      { href: 'https://mjp-three.vercel.app/#contact', en: 'Get in touch', it: 'Contattami' },
+      { href: 'https://www.linkedin.com/in/mattia-jorgen-prugnoli-853169180/', en: 'LinkedIn', it: 'LinkedIn' },
+      { href: 'https://mjp-three.vercel.app/', en: 'Classic portfolio', it: 'Portfolio classico' },
+    ],
     content: {
       en: {
         eyebrow: 'Here & now',

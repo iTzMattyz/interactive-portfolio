@@ -10,6 +10,7 @@ export class InfoPanel {
     this.eyebrow = document.getElementById('info-eyebrow');
     this.title = document.getElementById('info-title');
     this.desc = document.getElementById('info-desc');
+    this.links = document.getElementById('info-links');
     this.countEl = document.getElementById('discovered-count');
     this.labelEl = document.getElementById('discovered-label');
 
@@ -50,6 +51,16 @@ export class InfoPanel {
     this.eyebrow.textContent = c.eyebrow;
     this.title.textContent = c.title;
     this.desc.textContent = c.description;
+    this.links.replaceChildren(
+      ...entry.data.links.map((link) => {
+        const a = document.createElement('a');
+        a.href = link.href;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.textContent = link[this.lang];
+        return a;
+      }),
+    );
   }
 
   /** Show the panel for an island entry (or hide it when passed null). */

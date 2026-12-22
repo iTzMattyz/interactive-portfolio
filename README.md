@@ -3,8 +3,8 @@
 An interactive portfolio you **sail through**. Instead of scrolling a page, you
 pilot a little sailboat across an open sea and discover islands — each one a
 milestone of my journey, marked by its own monument. Get close to an island to
-reveal its story, ram the floating crates and buoys for points, and clear the
-seas to complete the game.
+reveal its story and the links behind it. Find all five to complete the game, and
+ram the floating crates and buoys for bonus points.
 
 Built with [Three.js](https://threejs.org/) and [Vite](https://vitejs.dev/).
 
@@ -15,19 +15,22 @@ Built with [Three.js](https://threejs.org/) and [Vite](https://vitejs.dev/).
 
 ## ✨ Features
 
-- **Sail an open, reflective sea** — physically-based `Sky`, animated `Water`
-  shader, atmospheric fog, and sky reflections on the boat and monuments.
+- **Sail a sea with real waves** — the swell moves the water itself, and the boat,
+  the foam and everything afloat ride it. Physically-based sunset `Sky`, `Water` shader, atmospheric fog, and sky reflections on the boat and monuments.
 - **Arcade boat physics** with momentum, drag, speed-sensitive steering, wave
   bobbing (pitch & roll), and a smooth chase camera.
 - **Foam wake** that trails the boat in a V as it moves.
 - **Five themed islands**, each with a distinct hand-built monument
   (lighthouse, university building, gears, game controller) or a loaded 3D model
   (a bronze/real figure on a pedestal), plus a glowing beacon to find it from afar.
-- **Proximity info panels** that fade in when you approach an island.
+- **Proximity info panels** that fade in when you approach an island, with links to
+  the project, course or contact page it talks about.
+- **Compass** with a marker per island, pointing to the ones still to find.
+- **Adaptive resolution** — slow graphics chips render fewer pixels.
 - **Destroyable objects** (buoys, barrels, crates) scattered across the sea that
   burst into debris when rammed.
-- **Scoring & completion** — points for discovering islands and smashing objects,
-  with a "Game Completed" popup at full score, then free roam.
+- **Scoring & completion** — find every island to complete the game, then roam
+  freely; smashed objects are bonus points.
 - **Bilingual** (English / Italiano) chosen on a landing screen.
 - **Desktop & mobile** — keyboard on desktop, an analog touch joystick on phones.
 
@@ -53,6 +56,7 @@ npm install      # install dependencies
 npm run dev      # start the dev server (http://localhost:5173)
 npm run build    # production build → dist/
 npm run preview  # preview the production build locally
+npm test         # check that the wave shader and boat physics agree
 ```
 
 > **Vite version note:** Vite is pinned to `^5` because newer Vite (6+/8) needs
@@ -81,7 +85,7 @@ shipexplorer/
    ├─ style.css            # all UI styling (HUD, landing, popups, joystick)
    ├─ core/
    │  ├─ Input.js          # keyboard + touch axes (throttle / steer)
-   │  ├─ waves.js          # shared analytic swell (keeps floaters in sync)
+   │  ├─ waves.js          # the swell: one table drives both the shader and the physics
    │  └─ loadModel.js      # GLTFLoader wrapper + fit-to-height helper
    ├─ world/
    │  ├─ Environment.js    # Sky, Water, sun, fog, lights, env reflections
@@ -93,6 +97,7 @@ shipexplorer/
    ├─ ui/
    │  ├─ i18n.js           # UI strings (en / it)
    │  ├─ Landing.js        # language picker / start screen
+   │  ├─ Compass.js        # strip with a marker per island
    │  ├─ InfoPanel.js      # proximity panel + discovery counter
    │  ├─ Score.js          # score HUD + "Game Completed" popup
    │  └─ Joystick.js       # analog touch joystick (Pointer Events)
@@ -105,7 +110,9 @@ shipexplorer/
 - **Rendering** — `main.js` sets up a `WebGLRenderer` (ACES tone mapping), a
   perspective camera, and a `setAnimationLoop` that each frame updates the boat,
   wake, destructibles, islands, environment, and chase camera, then renders.
-- **The sea** — `Environment.js` uses Three's `Sky` and `Water` add-ons. The sky
+- **The sea** — `Environment.js` uses Three's `Sky` and `Water` add-ons, and patches
+  the flat `Water` shader with the swell from `waves.js`. The sea mesh follows the
+  boat, detailed in the middle and coarse at the horizon. The sky
   is baked into an environment map (`PMREMGenerator`) so metallic surfaces
   reflect it. Fog colour is matched to the horizon haze.
 - **The boat** — `Boat.js` builds a sailboat from primitives (pinched hull,
@@ -121,8 +128,8 @@ shipexplorer/
   and the start point; ramming one hides it, spawns falling/spinning debris, and
   awards points.
 - **Scoring** — discovering an island (`InfoPanel` first-sight callback) and
-  destroying an object both feed `Score.js`, which updates the HUD and shows the
-  completion popup once the total is reached.
+  destroying an object both feed `Score.js`, which updates the HUD. `main.js` shows
+  the completion popup once all islands are found and the last panel is closed.
 - **Localization** — `i18n.js` holds chrome strings; islands carry their own
   `en`/`it` copy. The landing screen sets the language, applied to every
   `[data-i18n]` element and the open info panel.
@@ -140,11 +147,12 @@ Almost everything lives in **`src/data/islands.js`**. For each island you can se
 - `biome`: `'tropical'` (palms) · `'rocky'` (boulders) · `'pine'` (firs)
 - `accent`: hex colour for the beacon + monument highlights
 - `position`: `{ x, z }` in the world
+- `links`: buttons under the text, `{ href, en, it }`
 - `content.en` / `content.it`: `eyebrow`, `title`, `description`
 
 UI/chrome wording is in **`src/ui/i18n.js`**. Scoring values are constants in
 `src/main.js` (`ISLAND_POINTS`) and `src/entities/Destructibles.js` (`points`,
-`count`).
+`count`). The waves are the `WAVES` table in `src/core/waves.js`.
 
 ## 📜 Credits & licenses
 
