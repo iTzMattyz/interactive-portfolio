@@ -78,7 +78,6 @@ export const ISLANDS = [
     accent: 0x6be3b0,
     position: { x: 70, z: 130 },
     links: [
-      { href: 'https://github.com/iTzMattyz/SegmentAnythingForGroundRecognition', en: 'My thesis code', it: 'Il codice della tesi' },
       { href: 'https://github.com/iTzMattyz/ExplainMyModel', en: 'ExplainMyModel on GitHub', it: 'ExplainMyModel su GitHub' },
     ],
     content: {
