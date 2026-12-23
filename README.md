@@ -1,167 +1,113 @@
-# Ship Explorer 🌊⛵
+# Ship Explorer
 
-An interactive portfolio you **sail through**. Instead of scrolling a page, you
-pilot a little sailboat across an open sea and discover islands — each one a
-milestone of my journey, marked by its own monument. Get close to an island to
-reveal its story and the links behind it. Find all five to complete the game, and
-ram the floating crates and buoys for bonus points.
+My portfolio as a small sailing game. You steer a boat, look for five islands,
+and each one tells you something about me: school, university, work, free time
+and how to contact me. There are also crates, barrels and buoys to ram for extra
+points.
 
-Built with [Three.js](https://threejs.org/) and [Vite](https://vitejs.dev/).
+Play it here: [interactive-portfolio-self-eight.vercel.app](https://interactive-portfolio-self-eight.vercel.app/)
 
-> Made by **Mattia Jorgen Prugnoli** — Developer & Computer Engineer.
-> Portfolio: [mjp-three.vercel.app](https://mjp-three.vercel.app/) · GitHub: [@iTzMattyz](https://github.com/iTzMattyz)
+It runs on desktop and phones, in English and Italian. It is built with
+[Three.js](https://threejs.org/) and [Vite](https://vitejs.dev/).
 
----
+If you would rather read a normal page, there is one at
+[mjp-three.vercel.app](https://mjp-three.vercel.app/).
 
-## ✨ Features
+## Controls
 
-- **Sail a sea with real waves** — the swell moves the water itself, and the boat,
-  the foam and everything afloat ride it. Physically-based sunset `Sky`, `Water` shader, atmospheric fog, and sky reflections on the boat and monuments.
-- **Arcade boat physics** with momentum, drag, speed-sensitive steering, wave
-  bobbing (pitch & roll), and a smooth chase camera.
-- **Foam wake** that trails the boat in a V as it moves.
-- **Five themed islands**, each with a distinct hand-built monument
-  (lighthouse, university building, gears, game controller) or a loaded 3D model
-  (a bronze/real figure on a pedestal), plus a glowing beacon to find it from afar.
-- **Proximity info panels** that fade in when you approach an island, with links to
-  the project, course or contact page it talks about.
-- **Compass** with a marker per island, pointing to the ones still to find.
-- **Adaptive resolution** — slow graphics chips render fewer pixels.
-- **Destroyable objects** (buoys, barrels, crates) scattered across the sea that
-  burst into debris when rammed.
-- **Scoring & completion** — find every island to complete the game, then roam
-  freely; smashed objects are bonus points.
-- **Bilingual** (English / Italiano) chosen on a landing screen.
-- **Desktop & mobile** — keyboard on desktop, an analog touch joystick on phones.
-
-## 🎮 Controls
-
-**Desktop**
 | Key | Action |
 | --- | --- |
-| `W` / `↑` | Throttle forward |
+| `W` / `↑` | Forward |
 | `S` / `↓` | Reverse |
 | `A` / `←` | Steer left |
 | `D` / `→` | Steer right |
 
-**Mobile** — a virtual joystick appears bottom-left. Push up to accelerate, pull
-down to reverse, left/right to steer (landscape recommended).
+On a phone, use the joystick at the bottom left. Landscape works best.
 
-## 🚀 Getting started
+The compass at the top has a marker for each island. Once you have found all
+five, the game is complete and you can keep sailing.
 
-Requires **Node.js 18+** and npm.
+## Running it
+
+You need Node.js 18 or later.
 
 ```bash
-npm install      # install dependencies
-npm run dev      # start the dev server (http://localhost:5173)
-npm run build    # production build → dist/
-npm run preview  # preview the production build locally
-npm test         # check that the wave shader and boat physics agree
+npm install
+npm run dev      # http://localhost:5173
+npm run build    # writes the static site to dist/
+npm run preview  # serves the build locally
+npm test         # waves and compass
 ```
 
-> **Vite version note:** Vite is pinned to `^5` because newer Vite (6+/8) needs
-> Node 20.19+/22.12+. On a newer Node you can bump Vite freely.
+Vite stays on version 5 because newer versions need a newer Node. The build uses
+relative paths, so `dist/` can be hosted in any folder.
 
-## 🌐 Deployment
-
-`vite build` emits a static site to `dist/`. The Vite `base` is set to `./`
-(relative paths), so the build works from any subfolder — including **GitHub
-Pages**, **Vercel**, or **Netlify**. Just publish the `dist/` folder (or point
-the host at the repo and use the `build` command above).
-
-## 🗂️ Project structure
+## Where things are
 
 ```
-shipexplorer/
-├─ index.html              # markup: canvas mount, loader, landing, HUD, popups
-├─ vite.config.js          # base:'./' so it deploys anywhere
-├─ public/
-│  ├─ textures/waternormals.jpg   # normal map for the Water shader
-│  └─ models/
-│     ├─ personal.glb       # the author's model → "This is Me" island
-│     └─ statue.glb         # fallback humanoid (recolored bronze)
-└─ src/
-   ├─ main.js              # bootstraps renderer/scene/camera + the game loop
-   ├─ style.css            # all UI styling (HUD, landing, popups, joystick)
-   ├─ core/
-   │  ├─ Input.js          # keyboard + touch axes (throttle / steer)
-   │  ├─ waves.js          # the swell: one table drives both the shader and the physics
-   │  └─ loadModel.js      # GLTFLoader wrapper + fit-to-height helper
-   ├─ world/
-   │  ├─ Environment.js    # Sky, Water, sun, fog, lights, env reflections
-   │  └─ Islands.js        # terrain, monuments, beacons, proximity & collision
-   ├─ entities/
-   │  ├─ Boat.js           # sailboat mesh + arcade physics + bobbing
-   │  ├─ Wake.js           # pooled foam-puff trail
-   │  └─ Destructibles.js  # floating targets + debris bursts
-   ├─ ui/
-   │  ├─ i18n.js           # UI strings (en / it)
-   │  ├─ Landing.js        # language picker / start screen
-   │  ├─ Compass.js        # strip with a marker per island
-   │  ├─ InfoPanel.js      # proximity panel + discovery counter
-   │  ├─ Score.js          # score HUD + "Game Completed" popup
-   │  └─ Joystick.js       # analog touch joystick (Pointer Events)
-   └─ data/
-      └─ islands.js        # ← EDIT THIS: all island content & placement
+public/
+  models/              personal.glb (me) and statue.glb (fallback figure)
+  textures/            normal map for the water
+src/
+  main.js              scene setup and game loop
+  style.css
+  core/
+    Input.js           keyboard and touch input
+    waves.js           the swell, used by both the shader and the boat
+    loadModel.js       loads a .glb and scales it
+  world/
+    Environment.js     sky, water, sun, fog and lights
+    Islands.js         terrain, monuments, collisions
+  entities/
+    Boat.js            boat mesh and physics
+    Wake.js            foam behind the boat
+    Destructibles.js   floating objects and debris
+  ui/                  landing screen, compass, info panel, score, joystick
+    i18n.js            interface text in both languages
+  data/
+    islands.js         island text, links and positions
 ```
 
-## 🛠️ How it works
+## How it works
 
-- **Rendering** — `main.js` sets up a `WebGLRenderer` (ACES tone mapping), a
-  perspective camera, and a `setAnimationLoop` that each frame updates the boat,
-  wake, destructibles, islands, environment, and chase camera, then renders.
-- **The sea** — `Environment.js` uses Three's `Sky` and `Water` add-ons, and patches
-  the flat `Water` shader with the swell from `waves.js`. The sea mesh follows the
-  boat, detailed in the middle and coarse at the horizon. The sky
-  is baked into an environment map (`PMREMGenerator`) so metallic surfaces
-  reflect it. Fog colour is matched to the horizon haze.
-- **The boat** — `Boat.js` builds a sailboat from primitives (pinched hull,
-  cabin, mast, billowed sails, rigging, rudder). Physics are decoupled from the
-  mesh: throttle integrates speed with drag, steering scales with speed and
-  inverts in reverse, and the hull samples the swell to bob and tilt.
-- **Islands are data-driven** — every island in `data/islands.js` declares a
-  monument type, biome, accent colour, world position, and bilingual text.
-  `Islands.js` builds the terrain, the matching monument (or a loaded `.glb`),
-  scenery props, a light beacon, and handles proximity detection + collision.
-- **Wake & destructibles** — `Wake.js` drops a recycled pool of flat foam quads
-  behind the moving boat. `Destructibles.js` scatters floaters clear of islands
-  and the start point; ramming one hides it, spawns falling/spinning debris, and
-  awards points.
-- **Scoring** — discovering an island (`InfoPanel` first-sight callback) and
-  destroying an object both feed `Score.js`, which updates the HUD. `main.js` shows
-  the completion popup once all islands are found and the last panel is closed.
-- **Localization** — `i18n.js` holds chrome strings; islands carry their own
-  `en`/`it` copy. The landing screen sets the language, applied to every
-  `[data-i18n]` element and the open info panel.
-- **Input** — `Input.js` merges keyboard and the touch `Joystick.js` into two
-  normalized axes, so the same boat code serves desktop and mobile.
+**Sea.** The water is Three's `Water` add-on, which is flat, so I patch its shader
+to add a swell. The waves are listed once, in the `WAVES` table in `waves.js`. The
+shader and the boat physics both read that table, and a test checks that they
+agree. The sea mesh follows the boat, with more detail near it.
 
-## 🎨 Customizing it for yourself
+**Boat.** The boat is made from basic shapes. It has momentum and drag, turns
+according to its speed, and tilts with the waves under the hull.
 
-Almost everything lives in **`src/data/islands.js`**. For each island you can set:
+**Islands.** Each entry in `islands.js` sets the monument, the vegetation, the
+colour, the position and the text. `Islands.js` builds the island from that and
+shows its panel when you get close.
 
-- `monument`: `'statue' | 'lighthouse' | 'university' | 'gear' | 'controller'`
-- `model`: a path to your own `.glb` in `public/models/` (overrides the built-in
-  monument; auto-scaled and grounded). On the `statue` island it stands on a
-  pedestal in its real materials.
-- `biome`: `'tropical'` (palms) · `'rocky'` (boulders) · `'pine'` (firs)
-- `accent`: hex colour for the beacon + monument highlights
-- `position`: `{ x, z }` in the world
+**Wake.** The foam reuses a fixed set of flat shapes instead of creating new ones.
+
+**Slow devices.** The game lowers its resolution when the graphics chip can't keep up.
+
+## Making your own
+
+Most of what you need to change is in `src/data/islands.js`:
+
+- `monument`: `'statue'`, `'lighthouse'`, `'university'`, `'gear'` or `'controller'`
+- `model`: path to your own `.glb` in `public/models/`, used instead of the monument
+- `biome`: `'tropical'` (palms), `'rocky'` (boulders) or `'pine'` (firs)
+- `accent`: colour of the beacon and the monument details
+- `position`: `{ x, z }`
 - `links`: buttons under the text, `{ href, en, it }`
-- `content.en` / `content.it`: `eyebrow`, `title`, `description`
+- `content.en` and `content.it`: `eyebrow`, `title` and `description`
 
-UI/chrome wording is in **`src/ui/i18n.js`**. Scoring values are constants in
-`src/main.js` (`ISLAND_POINTS`) and `src/entities/Destructibles.js` (`points`,
-`count`). The waves are the `WAVES` table in `src/core/waves.js`.
+The rest of the interface text is in `src/ui/i18n.js`. Points are set by
+`ISLAND_POINTS` in `src/main.js` and `points` in `src/entities/Destructibles.js`.
 
-## 📜 Credits & licenses
+## Credits and licences
 
-- **[Three.js](https://github.com/mrdoob/three.js)** — MIT License.
-- **`waternormals.jpg`** — from the Three.js examples.
-- **`public/models/statue.glb`** — the "Xbot" rig from the Three.js examples
-  (originally Adobe Mixamo); used only as a fallback figure. If you don't want to
-  redistribute it, delete the file — the app falls back to a procedural figure.
-- **`public/models/personal.glb`** — the author's own model.
+- [Three.js](https://github.com/mrdoob/three.js), MIT License.
+- `waternormals.jpg` comes from the Three.js examples.
+- `statue.glb` is the "Xbot" model from the Three.js examples, originally from
+  Adobe Mixamo. It is only a fallback. If you don't want to redistribute it,
+  delete it and the game draws a simple figure instead.
+- `personal.glb` is my own model.
 
-Project code © Mattia Jorgen Prugnoli. Reuse of third-party assets is subject to
-their respective licenses noted above.
+The project code is © Mattia Jorgen Prugnoli. Third-party files keep their own licences.
