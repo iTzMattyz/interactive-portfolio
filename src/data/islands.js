@@ -34,16 +34,16 @@ export const ISLANDS = [
     ],
     content: {
       en: {
-        eyebrow: 'Where it began',
-        title: 'Roots in Siena',
+        eyebrow: 'School',
+        title: 'Istituto Sarrocchi, Siena',
         description:
-          'My journey began in Siena, Tuscany, at the Istituto Tito Sarrocchi — a technical high school that first put electronics and computers in my hands and set the course for everything that followed.',
+          'I went to a technical high school in Siena, on the IT and Telecommunications course. It was the first time I got my hands on electronics and computers.',
       },
       it: {
-        eyebrow: 'Dove tutto è iniziato',
-        title: 'Radici a Siena',
+        eyebrow: 'Scuola',
+        title: 'Istituto Sarrocchi, Siena',
         description:
-          "Il mio percorso è iniziato a Siena, in Toscana, all'Istituto Tito Sarrocchi — una scuola superiore tecnica che mi ha messo per la prima volta tra le mani l'elettronica e i computer, tracciando la rotta di tutto ciò che è venuto dopo.",
+          "Ho fatto l'istituto tecnico a Siena, indirizzo Informatica e Telecomunicazioni. È lì che ho messo per la prima volta le mani su elettronica e computer.",
       },
     },
   },
@@ -58,16 +58,16 @@ export const ISLANDS = [
     ],
     content: {
       en: {
-        eyebrow: 'Learning',
+        eyebrow: 'Degree',
         title: 'University of Siena',
         description:
-          'I earned my degree in Computer & Information Engineering at the University of Siena, specializing in artificial-intelligence algorithms and software development — the foundation of how I think and build today.',
+          'I graduated in Computer and Information Engineering in 2025, specializing in AI algorithms and software development. My thesis was on image segmentation.',
       },
       it: {
-        eyebrow: 'Formazione',
+        eyebrow: 'Laurea',
         title: 'Università di Siena',
         description:
-          "Mi sono laureato in Ingegneria Informatica e dell'Informazione all'Università di Siena, con specializzazione in algoritmi di Intelligenza Artificiale e sviluppo software — le fondamenta di come penso e costruisco oggi.",
+          "Mi sono laureato in Ingegneria Informatica e dell'Informazione nel 2025, con specializzazione in algoritmi di Intelligenza Artificiale e sviluppo software. La tesi era sulla segmentazione di immagini.",
       },
     },
   },
@@ -82,16 +82,16 @@ export const ISLANDS = [
     ],
     content: {
       en: {
-        eyebrow: 'What I build',
-        title: 'AI & Engineering',
+        eyebrow: 'Work',
+        title: 'What I do',
         description:
-          'I work as a developer and computer engineer focused on Artificial Intelligence and Computer Vision — training machine-learning models and neural networks for visual recognition and intelligent automation, and writing the software around them. I have hands-on hardware experience too, from diagnosing faults to assembling custom machines.',
+          'I am a software engineer on Snap4City, an open-source smart city platform. I specialized in AI and computer vision: ExplainMyModel, linked below, shows where a neural network is looking. I have also worked on hardware, finding faults and building PCs.',
       },
       it: {
-        eyebrow: 'Cosa costruisco',
-        title: 'AI e Ingegneria',
+        eyebrow: 'Lavoro',
+        title: 'Cosa faccio',
         description:
-          "Lavoro come sviluppatore e ingegnere informatico, con focus su Intelligenza Artificiale e Computer Vision — addestro modelli di machine learning e reti neurali per il riconoscimento visivo e l'automazione intelligente, e ne scrivo il software. Ho anche esperienza pratica nell'hardware, dalla diagnosi dei guasti all'assemblaggio di macchine su misura.",
+          "Sono software engineer su Snap4City, una piattaforma open source per le smart city. Mi sono specializzato in AI e computer vision: ExplainMyModel, qui sotto, mostra dove guarda una rete neurale. Ho lavorato anche sull'hardware, tra guasti da trovare e PC da montare.",
       },
     },
   },
@@ -107,16 +107,16 @@ export const ISLANDS = [
     ],
     content: {
       en: {
-        eyebrow: 'Off the clock',
-        title: 'Gaming & Builds',
+        eyebrow: 'Free time',
+        title: 'Games and PCs',
         description:
-          'Away from work I am a gamer and a hardware tinkerer — hand-picking components and assembling custom PCs, then putting them to good use. It is where curiosity about how machines work turns into pure fun. (Find me online as iTzMattyz.)',
+          'Video games, board games, 3D printing and painting miniatures. I also pick the parts for my PCs and build them myself. Online I am iTzMattyz.',
       },
       it: {
         eyebrow: 'Tempo libero',
-        title: 'Gaming e Build',
+        title: 'Giochi e PC',
         description:
-          'Fuori dal lavoro sono un gamer e uno smanettone dell’hardware — scelgo i componenti e assemblo PC su misura, per poi metterli alla prova. È dove la curiosità su come funzionano le macchine diventa puro divertimento. (Online mi trovi come iTzMattyz.)',
+          'Videogiochi, giochi da tavolo, stampa 3D e miniature da dipingere. I PC me li monto da solo, scegliendo i pezzi. Online sono iTzMattyz.',
       },
     },
   },
@@ -134,16 +134,16 @@ export const ISLANDS = [
     ],
     content: {
       en: {
-        eyebrow: 'Here & now',
+        eyebrow: 'That’s me',
         title: 'Mattia Jorgen Prugnoli',
         description:
-          'Developer and Computer Engineer specialized in AI, Computer Vision and software, with a foundation in hardware and electronics. Always up for a new project or collaboration — thanks for sailing out to find me.',
+          'Computer engineer, in Siena. If you have a project or a job in mind, write to me: the links are below. And thanks for sailing all the way out here.',
       },
       it: {
-        eyebrow: 'Qui e ora',
+        eyebrow: 'Eccomi',
         title: 'Mattia Jorgen Prugnoli',
         description:
-          'Sviluppatore e Ingegnere Informatico specializzato in AI, Computer Vision e software, con basi solide in hardware ed elettronica. Sempre pronto per un nuovo progetto o una collaborazione — grazie per essere arrivato fin qui in barca.',
+          'Ingegnere informatico, a Siena. Se hai in mente un progetto o un lavoro scrivimi, i link sono qui sotto. E grazie per aver navigato fin qui.',
       },
     },
   },
